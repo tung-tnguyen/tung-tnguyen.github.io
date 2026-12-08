@@ -1,49 +1,49 @@
-- title: Steam Product Health & Player Feedback Intelligence
-  slug: steam-product-health
-  eyebrow: ANALYTICS & DATA PLATFORM
-  description: A player-feedback analytics project for understanding product health, review trends, and recurring issues in Steam games.
-  categories: [data-analytics, data-engineering, data-science]
-  tags: [Python, SQL, PostgreSQL, dbt, Prefect]
-  accent: cyan
-  featured: true
-  metric: Player feedback intelligence
-  summary: Building a repeatable pipeline and reporting layer for turning Steam reviews into product and player insights.
-  sections:
-    - title: Problem & motivation
-      body: Steam reviews contain useful signals about player satisfaction, bugs, product changes, and recurring complaints, but the information is difficult to summarize consistently across games and time periods.
-    - title: Data workflow
-      body: The planned workflow uses Python and Prefect for ingestion and orchestration, PostgreSQL for structured storage, and dbt for transformations. Docker is used to keep the development environment repeatable.
-    - title: Analysis & reporting
-      body: The analysis will look at review volume, sentiment, helpfulness, recurring topics, changes in reception over time, and differences across games or genres. Power BI will be used for the reporting layer.
-    - title: Current status & next steps
-      body: In progress. The pipeline, transformation models, NLP analysis, and dashboard will be documented as each part is completed. No business conclusions are presented here until they are supported by the finished analysis.
-
 - title: Steam Game Recommendation System
   slug: steam-game-recommendation
-  eyebrow: NLP & INFORMATION RETRIEVAL
-  description: A content-based recommendation system that uses player feedback to find games with similar gameplay and audience signals.
-  categories: [data-science, data-engineering]
-  tags: [NLP, Sentence Transformers, Semantic Embeddings, Information Retrieval]
+  eyebrow: INDIVIDUAL PROJECT
+  description: A content-based recommender that uses player reviews and Steam tags to rank games by gameplay similarity.
+  categories: [data-science, research]
+  tags: [Python, PyTorch, NLP, Machine Learning, Data Analysis]
   accent: amber
   featured: true
-  metric: Semantic game retrieval
-  summary: Testing whether review language can help recommend similar games beyond what standard tags capture.
+  metric: 0.9663 NDCG@10
+  summary: Fine-tuning review embeddings to compare games by their central gameplay loop.
+  repo: https://github.com/tung-tnguyen/Game-Recommender-via-Review-Embeddings
+  cover: /images/projects/steam-game-recommendation/sYMqH32wcQ6GMK2poYZv7n-1200-80.jpg
   sections:
     - title: Problem & motivation
-      body: Community tags are useful but often broad. This project explores whether the language players use in reviews can represent more specific similarities between games.
-    - title: Modeling approach
-      body: The system uses NLP, Sentence Transformers, and semantic embeddings to represent review text and retrieve similar games. Tag-based and hybrid approaches can be compared against the review-based system.
-    - title: Evaluation plan
-      body: A human-labeled game-pair benchmark will support evaluation with retrieval metrics such as Precision@K, Recall@K where appropriate, NDCG, and qualitative error analysis.
-    - title: Current status & next steps
-      body: In progress. Fine-tuning, a broader benchmark, and final comparison results are future work and are not presented as completed features.
+      body: Steam tags describe games broadly. Player reviews can capture more specific details about a game’s central gameplay loop.
+    - title: Data
+      body: The project uses 59,688 Steam reviews across 498 games, Steam tags for 494 games, and human-labeled gameplay-similarity pairs.
+    - title: Review filtering
+      body: A fine-tuned DistilBERT classifier filters for reviews that describe gameplay. Duplicate text, checklist templates, and games with too few reviews are removed.
+    - title: Embeddings
+      body: Selected reviews are embedded with all-MiniLM-L6-v2. Review vectors are averaged into a game vector, then fine-tuned with triplet loss using labeled game pairs.
+    - title: Fine-tuning results
+      body: Freezing the lower MiniLM layers produced the strongest validation score at epoch 1. Lower training loss did not always mean better rankings.
+      image: /images/projects/steam-game-recommendation/chart-01.png
+      caption: Validation NDCG@10 and training triplet loss across fine-tuning runs.
+    - title: Model blending
+      body: Review similarity is blended with an inverse-frequency-weighted tag score. The best tested blend uses 75% gameplay similarity and 25% tag similarity, reaching 0.9663 NDCG@10.
+      image: /images/projects/steam-game-recommendation/chart-02.png
+      caption: Validation performance across gameplay and tag blend weights.
+    - title: Ranking changes
+      body: Compared with tags alone, the blend improved rankings for 8 of 12 validation anchors, worsened 2, and left 2 unchanged. The largest gains came from Euro Truck Simulator 2 and Vermintide 2; Dishonored declined.
+      image: /images/projects/steam-game-recommendation/chart-03.png
+      caption: Change in NDCG@10 from tags alone for each validation anchor.
+    - title: Review coverage
+      body: The number of selected reviews did not clearly explain ranking changes. The correlation was approximately -0.15 across the 12 anchors, so this comparison is exploratory.
+      image: /images/projects/steam-game-recommendation/chart-04.png
+      caption: Selected review count compared with the blend’s change over tags alone.
+    - title: Limitations
+      body: The result is developmental, not a final benchmark. The validation set is small, labels are subjective, and a broader independent test set is still needed.
 
 - title: Generative AI for Battery Microstructures
   slug: battery-microstructure-generation
-  eyebrow: RESEARCH · ML ENGINEERING
+  eyebrow: RESEARCH
   description: Research on generating synthetic 3D battery electrode microstructures for simulation work.
   categories: [data-science, research]
-  tags: [PyTorch, Diffusion, CUDA, Slurm]
+  tags: [Python, PyTorch, Deep Learning, Computer Vision, Research]
   accent: amber
   featured: true
   metric: ≈97% voxel reconstruction accuracy
@@ -60,10 +60,10 @@
 
 - title: Automated Pavement Damage Detection
   slug: pavement-damage-detection
-  eyebrow: RESEARCH · COMPUTER VISION
+  eyebrow: RESEARCH
   description: A computer-vision project for finding pavement D-cracking in aerial imagery.
   categories: [data-science, research, data-analytics]
-  tags: [PyTorch, U-Net, SAM, GeoPandas]
+  tags: [Python, PyTorch, Computer Vision, Machine Learning, Data Analysis]
   accent: coral
   featured: true
   metric: 0.89 IoU · 0.90 F1
@@ -80,10 +80,10 @@
 
 - title: Particle Grain Segmentation & Analysis
   slug: particle-grain-segmentation
-  eyebrow: RESEARCH · IMAGE ANALYSIS
+  eyebrow: RESEARCH
   description: A research project for segmenting 3D microscopy data and analyzing particle or grain connectivity at scale.
   categories: [data-science, research]
-  tags: [Python, OpenCV, Watershed, NetworkX]
+  tags: [Python, Computer Vision, Image Analysis, Data Processing, Research]
   accent: violet
   featured: true
   metric: 10M+ voxel datasets
@@ -97,4 +97,55 @@
       body: NetworkX was used to represent segmented structures as graphs and examine graph-based connectivity patterns across datasets containing more than 10 million voxels.
     - title: Presentation & limitations
       body: This work was presented at an undergraduate research forum. Public figures and microscopy assets should be added only after confirming that they are approved for release.
+
+- title: Optimizing Amazon Locker Access in Detroit
+  slug: amazon-locker-access-detroit
+  eyebrow: INDIVIDUAL PROJECT
+  description: A data engineering and walking-access study that identifies Detroit locations worth investigating for future Amazon locker expansion.
+  categories: [data-analytics, data-engineering]
+  tags: [Python, SQL, Data Engineering, Spatial Analysis, Data Analysis]
+  accent: cyan
+  featured: true
+  metric: 12,355 additional modeled households
+  cover: /images/projects/amazon-locker/amazon-locker-latest-crop.jpg
+  report: https://github.com/tung-tnguyen/Amazon-Locker-Location-Analysis/blob/main/PROJECT_REPORT.md
+  summary: Comparing existing locker access with Census household estimates and walking routes to find five candidate locations that add reach as a group.
+  sections:
+    - title: Problem & motivation
+      body: Where could a new locker improve walking access in Detroit without duplicating existing coverage?
+    - title: Data sources
+      body: >-
+        I used Amazon’s public locker locator, Census TIGERweb, the Census Bureau’s 2020–2024 ACS 5-year estimates through Census Reporter, and OpenStreetMap data downloaded through BBBike. The data snapshot was collected on December 5.
+    - title: Data engineering workflow
+      body: Raw files were saved with SHA-256 hashes, then loaded into PostgreSQL/PostGIS. dbt handled transformations, while Airflow ran the analysis workflow from ingestion through publication.
+      image: /images/projects/amazon-locker/07_pipeline.png
+      caption: Collection, storage, transformation, analysis, and publication workflow.
+    - title: Methodology
+      subsections:
+        - title: Household estimates
+          body: Block-group household totals were distributed across Census blocks using housing-unit weights. Each block became a weighted point. These are modeled households, not exact addresses.
+          image: /images/projects/amazon-locker/05_household_method.png
+          caption: Household totals are distributed across Census blocks using housing-unit weights.
+        - title: Walking network
+          body: I built a Detroit walking network from street and barrier data. Points were connected to the network only within 75 meters. A 10-minute walk was modeled as 800 meters at 80 meters per minute.
+          image: /images/projects/amazon-locker/01_coverage_opportunity.png
+          caption: Baseline coverage and expansion opportunity under the walking-distance assumptions.
+        - title: Candidate selection
+          body: Locations were limited to Detroit, screened for likely hosts, deduplicated, and kept at least 100 meters from existing lockers. Sites were selected by their remaining uncovered household reach, so overlap was not counted twice.
+          image: /images/projects/amazon-locker/06_candidate_screening.png
+          caption: Candidate screening before portfolio selection.
+    - title: Findings
+      body: The five selected locations add an estimated 12,355 modeled households. Coverage increases from 10.25% to 15.06%.
+      image: /images/projects/amazon-locker/02_expansion_map.png
+      caption: Proposed locations and estimated household coverage after the five selections.
+    - title: Recommendation
+      body: >-
+        The shortlist is Sunoco, Seasons Market, La Mexicana Supermercado, Trumbull & Selden Market, and Mobil. These are locations to investigate, not confirmed hosts or final installation decisions.
+    - title: Next steps
+      body: >-
+        The next step is to verify the sites with field checks and conversations with potential hosts. That review should cover space, access, demand, installation cost, and capacity.
+
+        The results are sensitive to walking speed, access assumptions, modeled household origins, unresolved routes, and public-data coverage.
+      image: /images/projects/amazon-locker/04_sensitivity.png
+      caption: Sensitivity checks for walking speed, access assumptions, and the selected portfolio.
 

@@ -1,15 +1,1 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>Categories on Tung (Tristan) Nguyen — Data Science Portfolio</title>
-		<link>http://localhost:1313/categories/</link>
-		<description>Recent content in Categories on Tung (Tristan) Nguyen — Data Science Portfolio</description>
-		<generator>Hugo</generator>
-		<language>en-us</language>
-		
-		
-		
-		
-			<atom:link href="http://localhost:1313/categories/index.xml" rel="self" type="application/rss+xml" />
-	</channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Categories on Tung (Tristan) Nguyen — Data Science Portfolio</title><link>https://tung-tnguyen.github.io/categories/</link><description>Recent content in Categories on Tung (Tristan) Nguyen — Data Science Portfolio</description><generator>Hugo</generator><language>en-us</language><atom:link href="https://tung-tnguyen.github.io/categories/index.xml" rel="self" type="application/rss+xml"/><item><title>Data-Analytics</title><link>https://tung-tnguyen.github.io/categories/data-analytics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://tung-tnguyen.github.io/categories/data-analytics/</guid><description/></item><item><title>Data-Engineering</title><link>https://tung-tnguyen.github.io/categories/data-engineering/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://tung-tnguyen.github.io/categories/data-engineering/</guid><description/></item><item><title>Data-Science</title><link>https://tung-tnguyen.github.io/categories/data-science/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://tung-tnguyen.github.io/categories/data-science/</guid><description/></item><item><title>Research</title><link>https://tung-tnguyen.github.io/categories/research/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://tung-tnguyen.github.io/categories/research/</guid><description/></item></channel></rss>

@@ -1,11 +1,14 @@
 ---
 title: "Steam Game Recommendation System"
 slug: steam-game-recommendation
-eyebrow: "NLP & INFORMATION RETRIEVAL"
-summary: "Testing whether review language can help recommend similar games beyond what standard tags capture."
-description: "A content-based recommendation system that uses player feedback to find games with similar gameplay and audience signals."
-categories: [data-science, data-engineering]
-tags: [NLP, Sentence Transformers, Semantic Embeddings, Information Retrieval]
+eyebrow: "INDIVIDUAL PROJECT"
+summary: "Fine-tuning review embeddings to compare games by their central gameplay loop."
+description: "A content-based recommender that uses player reviews and Steam tags to rank games by gameplay similarity."
+categories: [data-science, research]
+tags: [Python, PyTorch, NLP, Sentence Transformers, NDCG@10]
 accent: amber
-metric: "Semantic game retrieval"
+metric: "0.9663 NDCG@10"
+repo: "https://github.com/tung-tnguyen/Game-Recommender-via-Review-Embeddings"
+report: "https://github.com/tung-tnguyen/Game-Recommender-via-Review-Embeddings"
+cover: "/images/projects/steam-game-recommendation/sYMqH32wcQ6GMK2poYZv7n-1200-80.jpg"
 ---

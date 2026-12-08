@@ -1,7 +1,7 @@
 ---
 title: "Automated Pavement Damage Detection"
 slug: pavement-damage-detection
-eyebrow: "RESEARCH · COMPUTER VISION"
+eyebrow: "RESEARCH"
 summary: "Using aerial imagery to make pavement inspections faster and more consistent."
 description: "A computer-vision project for finding pavement D-cracking in aerial imagery."
 categories: [data-science, research, data-analytics]
