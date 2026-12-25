@@ -2,6 +2,7 @@
 <html lang="en">
 {{ partial "head.html" . }}
 {{ $project := index (where .Site.Data.projects "slug" .Params.slug) 0 }}
+{{ $heroCover := $project.cover | default .Params.cover }}
 <body>
   <div class="noise"></div>
   <header class="site-header"><a class="brand" href="/#top"><span class="brand-mark">TN</span><span>TUNG (TRISTAN) NGUYEN</span></a><nav><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/resume.pdf">Resume</a><a href="/#contact">Contact</a></nav><button class="theme-toggle" type="button">◐</button></header>
@@ -9,7 +10,7 @@
     <a class="back-link" href="/#projects">← Back to projects</a>
     <div class="case-hero">
       <div><p class="kicker">{{ .Params.eyebrow }}</p><h1>{{ .Title }}</h1><p class="case-summary">{{ .Params.summary }}</p><div class="case-tags">{{ range .Params.tags }}<span>{{ . }}</span>{{ end }}</div></div>
-      <div class="case-art accent-{{ .Params.accent }}">{{ with .Params.cover }}<img class="case-art-image" src="{{ . }}" alt="{{ $.Title }} project visual">{{ else }}<div class="visual-grid"></div><i></i>{{ end }}</div>
+      <div class="case-art accent-{{ .Params.accent }}">{{ with $heroCover }}<img class="case-art-image" src="{{ . }}" alt="{{ $.Title }} project visual">{{ else }}<div class="visual-grid"></div><i></i>{{ end }}</div>
     </div>
     <div class="case-layout">
       <aside><div class="section-label">CASE STUDY</div><div class="case-nav"><a href="#overview">Overview</a>{{ range $project.sections }}<a href="#{{ anchorize .title }}">{{ .title }}</a>{{ end }}</div></aside>
